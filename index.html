@@ -2,100 +2,198 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>My JS Workshop Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Workshop Editor</title>
     <style>
+        :root {
+            --primary: #00d4ff;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-gray: #94a3b8;
+        }
+
         body {
             margin: 0;
-            background-color: #1e1e1e; /* สีดำแบบ VS Code */
+            background-color: var(--bg-dark);
             color: white;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
             display: flex;
             flex-direction: column;
             height: 100vh;
+            overflow: hidden;
         }
-        .header {
-            padding: 15px;
-            background: #333;
-            text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-            color: #00d4ff;
-            border-bottom: 2px solid #444;
+
+        /* Header Style */
+        header {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .container {
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Container Layout */
+        .main-content {
             display: flex;
             flex: 1;
-            padding: 10px;
-            gap: 10px;
+            padding: 20px;
+            gap: 20px;
+            box-sizing: border-box;
         }
-        .editor-box, .output-box {
+
+        .panel {
             flex: 1;
+            background: var(--card-bg);
+            border-radius: 16px;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
         }
+
+        .panel-header {
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .panel-title {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Editor Style */
         textarea {
             flex: 1;
-            background: #252526;
-            color: #dcdcdc;
-            padding: 15px;
-            font-family: 'Consolas', monospace;
-            font-size: 16px;
-            border: 1px solid #555;
-            border-radius: 5px;
-            resize: none;
+            background: transparent;
+            color: #e2e8f0;
+            border: none;
+            padding: 20px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 15px;
+            line-height: 1.6;
             outline: none;
+            resize: none;
         }
+
+        /* Preview Style */
         iframe {
             flex: 1;
             background: white;
-            border-radius: 5px;
             border: none;
+            margin: 10px;
+            border-radius: 8px;
         }
-        .label {
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #aaa;
+
+        /* Footer */
+        footer {
+            padding: 10px 25px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-align: center;
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 10px #10b981;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">🚀 HTML/JS Workshop Editor</div>
+    <header>
+        <div class="logo">🚀 HTML/JS Workshop</div>
+        <div style="font-size: 0.8rem; color: var(--text-gray);">
+            <span class="status-dot"></span> Online Editor
+        </div>
+    </header>
 
-    <div class="container">
-        <div class="editor-box">
-            <div class="label">ช่องเขียนโค้ด (แก้ไขตรงนี้ได้เลย)</div>
-            <textarea id="code-input" oninput="update()" spellcheck="false">
-<h1>สวัสดีครับ!</h1>
-<p>นี่คือผลลัพธ์จากโค้ดของฉัน</p>
+    <div class="main-content">
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Editor</span>
+                <span style="color: var(--primary);">index.html</span>
+            </div>
+            <textarea id="input-code" spellcheck="false" oninput="run()">
+<h1>ยินดีต้อนรับสู่ Workshop! 🎨</h1>
+<p>ลองแก้โค้ดฝั่งซ้ายดู ผลลัพธ์จะเปลี่ยนทันที</p>
+
+<div class="card">
+   🚀 Deploy สำเร็จแล้ว!
+</div>
 
 <style>
-  body { text-align: center; padding-top: 50px; font-family: sans-serif; }
-  h1 { color: #00d4ff; }
+  body { 
+    font-family: 'Segoe UI', sans-serif; 
+    text-align: center; 
+    padding: 40px;
+    background: #f8fafc;
+  }
+  h1 { color: #0f172a; margin-bottom: 10px; }
+  .card {
+    background: #00d4ff;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: inline-block;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,212,255,0.4);
+  }
 </style>
 
 <script>
-  console.log("Workshop พร้อมใช้งาน!");
-</script>
-            </textarea>
+  console.log("Hello from Workshop!");
+</script></textarea>
         </div>
 
-        <div class="output-box">
-            <div class="label">หน้าจอแสดงผล (Live Preview)</div>
-            <iframe id="result"></iframe>
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Live Preview</span>
+            </div>
+            <iframe id="preview-window"></iframe>
         </div>
     </div>
 
-    <script>
-        function update() {
-            var res = document.getElementById('result').contentWindow.document;
-            res.open();
-            res.write(document.getElementById('code-input').value);
-            res.close();
-        }
-        // รันครั้งแรกทันที
-        window.onload = update;
-    </script>
+    <footer>
+        Powered by GitHub Pages | Created with ❤️ for Students
+    </footer>
 
+    <script>
+        function run() {
+            const html = document.getElementById('input-code').value;
+            const iframe = document.getElementById('preview-window').contentWindow.document;
+            iframe.open();
+            iframe.write(html);
+            iframe.close();
+        }
+        // Run once on load
+        window.onload = run;
+    </script>
 </body>
 </html>
